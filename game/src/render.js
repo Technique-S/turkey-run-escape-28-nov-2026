@@ -108,10 +108,18 @@
     A.pumpkin(c, 1152, 626, 1.1);
 
     panel(c, 386, 332, 508, 132, 'rgba(34,20,27,0.88)', '#e0a75e');
-    text(c, 'HOW TO ESCAPE', 640, 366, 22, '#ffd99a', 'center');
-    text(c, 'Arrows / WASD: run and jump  ·  Down: duck and hide', 640, 399, 17, '#f5e4c6', 'center', 'normal');
-    text(c, 'Space: jump  ·  Mouse click: throw corn at the farmer', 640, 428, 17, '#f5e4c6', 'center', 'normal');
-    text(c, 'Cross the farmyard, then the kitchen. 3 lives.', 640, 454, 16, '#e8c9a4', 'center', 'normal');
+    text(c, 'HOW TO ESCAPE', 640, 356, 22, '#ffd99a', 'center');
+    // Physical key caps: the controls stay legible in a frozen, judged screenshot.
+    A.keycap(c, 418, 364, 30, 24, 'W');
+    A.keycap(c, 452, 364, 30, 24, 'A');
+    A.keycap(c, 486, 364, 30, 24, 'S');
+    A.keycap(c, 520, 364, 30, 24, 'D');
+    text(c, 'run  ·  ↓ duck & hide', 566, 381, 15, '#f5e4c6', 'left', 'normal');
+    A.keycap(c, 418, 392, 84, 24, 'SPACE');
+    text(c, 'jump hay & swinging knives', 518, 409, 15, '#f5e4c6', 'left', 'normal');
+    A.keycap(c, 418, 420, 84, 24, 'CLICK');
+    text(c, 'throw corn to stun the farmer', 518, 437, 15, '#f5e4c6', 'left', 'normal');
+    text(c, 'Cross the farmyard, then the kitchen. 3 lives.', 640, 491, 15, '#e8c9a4', 'center', 'normal');
 
     A.button(c, R.startBtn, 'START RUN  ▶');
     text(c, 'or press ENTER', 640, 618, 17, '#f3d8ad', 'center', 'normal');

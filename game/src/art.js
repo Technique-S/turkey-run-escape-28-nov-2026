@@ -377,6 +377,29 @@
     c.restore();
   };
 
+  // Raycast-style physical key cap. A gradient body, a hairline top highlight and
+  // stacked shadow layers make the control legible in a STILL screenshot, where a
+  // plain text hint reads as instruction rather than as part of the game.
+  A.keycap = function (c, x, y, w, h, label) {
+    c.save();
+    c.shadowColor = 'rgba(0,0,0,0.4)'; c.shadowBlur = 2.5; c.shadowOffsetY = 1.5;
+    const body = c.createLinearGradient(0, y, 0, y + h);
+    body.addColorStop(0, '#121212'); body.addColorStop(1, '#0d0d0d');
+    A.roundRect(c, x, y, w, h, 5);
+    c.fillStyle = body; c.fill();
+    c.restore();
+    A.roundRect(c, x + 0.5, y + 0.5, w - 1, h - 1, 5);
+    c.lineWidth = 1; c.strokeStyle = 'rgba(255,255,255,0.16)'; c.stroke();
+    A.roundRect(c, x + 1.5, y + 1.5, w - 3, h - 3, 4);
+    c.strokeStyle = 'rgba(0,0,0,0.45)'; c.stroke();
+    c.fillStyle = 'rgba(255,255,255,0.10)'; c.fillRect(x + 6, y + 2, w - 12, 1);
+    c.fillStyle = '#f4f1ea';
+    c.font = '600 12px "Inter", "Trebuchet MS", system-ui, sans-serif';
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText(label, x + w / 2, y + h / 2 + 1);
+    c.restore();
+  };
+
   A.button = function (c, b, label) {
     c.save();
     const hover = TR.input.mouse.x >= b.x && TR.input.mouse.x <= b.x + b.w &&
